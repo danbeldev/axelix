@@ -23,7 +23,6 @@ import com.axelixlabs.axelix.common.api.gclog.GcLogStatus;
 import com.axelixlabs.axelix.common.api.registration.BasicDiscoveryMetadata;
 import com.axelixlabs.axelix.common.api.registration.BasicDiscoveryMetadata.HotSpot;
 import com.axelixlabs.axelix.common.api.registration.BasicDiscoveryMetadata.InsightFeature;
-import com.axelixlabs.axelix.common.domain.insights.FeatureId;
 import com.axelixlabs.axelix.sbs.spring.core.gclog.GcLogService;
 import com.axelixlabs.axelix.sbs.spring.core.master.OpenSessionInViewStateProvider;
 
@@ -65,7 +64,7 @@ public class DefaultInsightsInfoProvider implements InsightsInfoProvider {
         return new BasicDiscoveryMetadata.Insights(
                 new HotSpot(
                         List.of(getAppCdsFeature(), getAotCacheFeature()),
-                        List.of(getGcLoggingFeature(gcLogStatus), getGcLogFileSpecifiedFeature(gcLogStatus)),
+                        List.of(getGcLoggingFeature(gcLogStatus), getGcLogFileSpecifiedFeature()),
                         List.of(getCompressedObjectHeadersFeature())),
                 List.of(new InsightFeature(
                         FeatureId.OSIV.getId(), openSessionInViewStateProvider.isOpenSessionInViewEnabled())));
