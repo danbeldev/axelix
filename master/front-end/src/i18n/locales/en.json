@@ -74,7 +74,9 @@
         "loggerGroups": "Logger groups",
         "configuredExplicitly": "Configured explicitly",
         "loggerLevelUpdated": "Level has been changed",
-        "reset" : "The logger was successfully reset"
+        "reset" : "The logger was successfully reset",
+        "setTemporaryLevel": "Temporary level",
+        "changedTemporary": "Changed Temporarily"
     },
     "Header": {
         "dashboard": "Dashboard",
@@ -199,7 +201,8 @@
             "UNKNOWN_ERROR": "Unknown error. Please refresh the page or try again later.",
             "INTERNAL_SERVER_ERROR": "Unexpected server error. Please, re-try request later.",
             "INSTANCE_NOT_FOUND": "Requested application instance is not found. The most likely reason is that the instance got redeployed since the last request from your browser to the server. Visit the Wallboard",
-            "INVALID_CREDENTIALS" : "Invalid username or password"
+            "INVALID_CREDENTIALS" : "Invalid username or password",
+            "PARTIALLY_UPDATED": "We were unable to successfully update the logging level in all instances"
         }
     },
     "Metrics": {
