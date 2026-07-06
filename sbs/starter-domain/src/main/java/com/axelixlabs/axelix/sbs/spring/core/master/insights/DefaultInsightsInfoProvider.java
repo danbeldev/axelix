@@ -23,6 +23,7 @@ import com.axelixlabs.axelix.common.api.gclog.GcLogStatus;
 import com.axelixlabs.axelix.common.api.registration.BasicDiscoveryMetadata;
 import com.axelixlabs.axelix.common.api.registration.BasicDiscoveryMetadata.HotSpot;
 import com.axelixlabs.axelix.common.api.registration.BasicDiscoveryMetadata.InsightFeature;
+import com.axelixlabs.axelix.common.domain.insights.FeatureId;
 import com.axelixlabs.axelix.sbs.spring.core.gclog.GcLogService;
 import com.axelixlabs.axelix.sbs.spring.core.master.OpenSessionInViewStateProvider;
 
@@ -90,9 +91,7 @@ public class DefaultInsightsInfoProvider implements InsightsInfoProvider {
         return new InsightFeature(FeatureId.GC_LOGGING_ENABLED.getId(), gcLogStatus.isEnabled());
     }
 
-    // TODO At present, this placeholder will remain in place until the GC Logging status tracking mechanism is improved
-    // https://github.com/axelixlabs/axelix/issues/573
-    private InsightFeature getGcLogFileSpecifiedFeature(GcLogStatus gcLogStatus) {
-        return new InsightFeature(FeatureId.GC_LOG_FILE_SPECIFIED.getId(), false);
+    private InsightFeature getGcLogFileSpecifiedFeature() {
+        return new InsightFeature(FeatureId.GC_LOG_FILE_SPECIFIED.getId(), gcLogService.isGcLogFileSpecified());
     }
 }
